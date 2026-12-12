@@ -389,7 +389,14 @@
   // ---------- Detail sheet ----------
   let current = null, currentSurprise = false;
   const osmUrl = id => `https://www.openstreetmap.org/${{ n: 'node', w: 'way', r: 'relation' }[id[0]]}/${id.slice(1)}`;
-  const googleUrl = p => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.chain ? `${p.en || p.name} Riyadh` : `${p.en || p.name}, Riyadh`)}`;
+  // Exact pin at this branch's coordinates, so Google can't open a different branch with the same name.
+  // Only a chain we have no branch location for falls back to a name search.
+  const nameSearch = p => p.chain && p.src === 'pick' && !p.near;
+  const googleUrl = p => {
+    if (nameSearch(p)) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.en || p.name} Riyadh`)}`;
+    const c = coords(p);
+    return `https://www.google.com/maps/search/?api=1&query=${(+c.lat).toFixed(6)}%2C${(+c.lng).toFixed(6)}`;
+  };
   const dirUrl = p => { const c = coords(p); return `https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}`; };
 
   function hoursTable(p) {
@@ -449,7 +456,7 @@
         <div class="row">
           <a class="btn primary" href="${googleUrl(p)}" target="_blank" rel="noopener">${icon.gmaps} ${t('gmaps')}</a>
         </div>
-        ${p.chain && p.src === "pick" && !p.near ? `<div class="chain-note">${t("chainNote")}</div>` : ""}
+        ${nameSearch(p) ? `<div class="chain-note">${t("chainNote")}</div>` : ""}
         <div class="mini-row">${contacts}</div>
         <div class="row">
           <button class="btn ghost" data-save="${esc(p.id)}">${icon.bookmark(on)} ${on ? t('saved') : t('save')}</button>

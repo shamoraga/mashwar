@@ -12,7 +12,7 @@ It's an installable web app (PWA). One codebase runs on iPhone, Android and desk
 - **Editor's picks:** 47 hand-written places with highlights, a local tip and the best time to go, shown in a carousel above the full list
 - **About 12,600 places from OpenStreetMap and Overture Maps** (around 3,600 cafés, 3,700 restaurants and 2,700 fast-food spots), merged with the picks. Duplicates are removed, and chains are grouped under their nearest branch with a "+N branches" label
 - **Detail tags** come only from real data (OSM tags, plus Overture categories, phones and websites): Wi-Fi, outdoor/indoor seating, A/C, drive-thru, takeaway, delivery, wheelchair access, vegetarian, kids, smoking, reservations, 24/7, breakfast, specialty coffee, plus cuisine, phone, website and Instagram
-- **Maps:** Google Maps and one-tap directions
+- **Maps:** the Google Maps button drops a pin at the exact branch location (not a name search, so branches never get mixed up), plus one-tap directions
 - **Arabic & English** with a full right-to-left layout; Arabic is picked automatically on Arabic-language phones
 - Search in Arabic or English (names, tags, cuisines), saved places, Surprise me, sharing, dark mode, offline support, and infinite scroll
 

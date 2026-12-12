@@ -22,7 +22,7 @@ $mirrors = @('https://overpass-api.de/api/interpreter', 'https://overpass.privat
 foreach ($m in $mirrors) {
   try {
     Write-Host "Querying $m ..."
-    Invoke-WebRequest -Uri $m -Method Post -Body @{ data = $query } -UserAgent 'mashwar-app-data/1.0' -TimeoutSec 400 -OutFile (Join-Path $cache 'osm-raw.json') -UseBasicParsing
+    Invoke-WebRequest -Uri $m -Method Post -Body @{ data = $query } -UserAgent 'tamsheya-app-data/1.0' -TimeoutSec 400 -OutFile (Join-Path $cache 'osm-raw.json') -UseBasicParsing
     $head = [IO.File]::ReadAllText((Join-Path $cache "osm-raw.json")).Substring(0, 1)
     if ($head -ne "{") { throw "Mirror returned an error page instead of data" }
     $size = (Get-Item (Join-Path $cache "osm-raw.json")).Length

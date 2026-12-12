@@ -1,12 +1,12 @@
-// Text and taxonomy for Mashwar — English + Arabic.
+// Text and taxonomy for Tamsheya — English + Arabic.
 window.I18N = (() => {
   const STR = {
     en: {
-      title: 'Mashwar · Riyadh', brandName: 'Mashwar', brandSub: 'مشوار · Riyadh', heroWatermark: 'وين نروح؟',
+      title: 'Tamsheya · Riyadh', brandName: 'Tamsheya', brandSub: 'تمشية · Riyadh', heroWatermark: 'وين نروح؟',
       langBtn: 'ع', langAria: 'التبديل إلى العربية', locAria: 'Change your location', vibesAria: 'Choose a vibe', sortAria: 'Sort',
       locating: 'Locating…', nearYou: 'Near you',
       heroH: "What's the vibe today?", heroSub: 'Popular spots and hidden gems across Riyadh, picked for your mood.',
-      savedH: 'Your saved spots', savedSub: 'Places you bookmarked — ready for your next mashwar.',
+      savedH: 'Your saved spots', savedSub: 'Places you bookmarked — ready for your next tamsheya.',
       search: 'Search cafés, food, places, districts…',
       sortNear: 'Nearest', sortTop: 'Top picks', any: 'Any', all: 'All',
       filters: 'Filters', openNow: 'Open now', picksH: "Editor's picks", picksSub: 'Hand-picked, with insider tips',
@@ -34,16 +34,16 @@ window.I18N = (() => {
       tAll: 'All', tPop: '🔥 Popular & chains', tIndie: '💎 Independent & gems',
       tSaved: 'Saved 🔖', tRemoved: 'Removed from saved', tCopied: 'Link copied', tHudhud: n => `Copied “${n}” — paste it in HudHud search`,
       tGps: '📍 Sorted by distance from you', tNear: x => `📍 Showing places near ${x}`, tNoGeo: 'Location isn’t available on this device',
-      tGeoFail: 'Couldn’t get your location — pick a district instead', shareText: (n, b) => `${n} — ${b}. Found on Mashwar.`,
+      tGeoFail: 'Couldn’t get your location — pick a district instead', shareText: (n, b) => `${n} — ${b}. Found on Tamsheya.`,
       dayNames: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], today: 'Today', tomorrow: 'tomorrow', closedDay: 'Closed',
       am: 'AM', pm: 'PM'
     },
     ar: {
-      title: 'مشوار · الرياض', brandName: 'مشوار', brandSub: 'Mashwar · الرياض', heroWatermark: 'Where to?',
+      title: 'تمشية · الرياض', brandName: 'تمشية', brandSub: 'Tamsheya · الرياض', heroWatermark: 'Where to?',
       langBtn: 'EN', langAria: 'Switch to English', locAria: 'تغيير موقعك', vibesAria: 'اختر المود', sortAria: 'الترتيب',
       locating: 'جاري تحديد موقعك…', nearYou: 'قريب منك',
       heroH: 'وش المود اليوم؟', heroSub: 'أماكن مشهورة وجواهر مخفية في الرياض، مختارة حسب مزاجك.',
-      savedH: 'أماكنك المحفوظة', savedSub: 'الأماكن اللي حفظتها — جاهزة لمشوارك الجاي.',
+      savedH: 'أماكنك المحفوظة', savedSub: 'الأماكن اللي حفظتها — جاهزة لتمشيتك الجاية.',
       search: 'ابحث عن مقهى، أكل، مكان، أو حي…',
       sortNear: 'الأقرب', sortTop: 'الأفضل', any: 'الكل', all: 'الكل',
       filters: 'الفلاتر', openNow: 'مفتوح الحين', picksH: 'اختياراتنا', picksSub: 'أماكن منتقاة مع نصايح من أهل الديرة',
@@ -71,7 +71,7 @@ window.I18N = (() => {
       tAll: 'الكل', tPop: '🔥 مشهور وسلاسل', tIndie: '💎 محلي وجواهر',
       tSaved: 'تم الحفظ 🔖', tRemoved: 'تمت الإزالة من المحفوظة', tCopied: 'تم نسخ الرابط', tHudhud: n => `تم نسخ «${n}» — الصقه في بحث هدهد`,
       tGps: '📍 مرتبة حسب المسافة منك', tNear: x => `📍 أماكن قرب ${x}`, tNoGeo: 'تحديد الموقع غير متاح على هذا الجهاز',
-      tGeoFail: 'ما قدرنا نحدد موقعك — اختر حيّك بدلاً من ذلك', shareText: (n, b) => `${n} — ${b}. لقيته على مشوار.`,
+      tGeoFail: 'ما قدرنا نحدد موقعك — اختر حيّك بدلاً من ذلك', shareText: (n, b) => `${n} — ${b}. لقيته على تمشية.`,
       dayNames: ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'], today: 'اليوم', tomorrow: 'بكرة', closedDay: 'مغلق',
       am: 'ص', pm: 'م'
     }

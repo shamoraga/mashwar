@@ -6,7 +6,7 @@ $types = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript; charset=
 $l = New-Object System.Net.HttpListener
 $l.Prefixes.Add("http://localhost:$Port/")
 $l.Start()
-Write-Host "Mashwar running at http://localhost:$Port/"
+Write-Host "Tamsheya running at http://localhost:$Port/"
 while ($l.IsListening) {
   $ctx = $l.GetContext()
   try {

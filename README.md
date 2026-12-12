@@ -1,4 +1,4 @@
-# Mashwar · مشوار
+# Tamsheya · تمشية
 
 Find places in Riyadh that match your mood, café-first: specialty coffee, Wi-Fi study spots, late-night hangouts, food, desserts, activities, family days, the outdoors and culture.
 
@@ -62,3 +62,9 @@ Any static host works: GitHub Pages, Netlify or Vercel. Upload the folder as is.
 ## Install on a phone
 - **iPhone (Safari):** Share → *Add to Home Screen*
 - **Android (Chrome):** menu → *Install app*
+
+## Brand
+- **Name:** Tamsheya · تمشية, Saudi for "a stroll, let's go out" (نطلع تمشية؟).
+- **Logo** (`icons/icon.svg`): the letter **ت**, the first letter of تمشية. Its bowl is a walking route with footstep dots, and its two dots are a dot and a map pin. It also reads as a friendly winking face.
+- **Files:** `icon.svg` (rounded, for the web), `icon-square.svg` (full-bleed, for app stores), PNGs at 192/512/180 px, a maskable 512 px icon, and `store-icon-1024.png` for App Store / Google Play listings. The PNGs were rendered from the SVGs with headless Microsoft Edge.
+- **Colours:** desert orange `#E06B3E` → `#B83E27`, cream `#FFF6EA`, background sand `#F7F1E8`.

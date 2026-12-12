@@ -1,4 +1,4 @@
-// Mashwar — curated Riyadh places (starter dataset).
+// Tamsheya — curated Riyadh places (starter dataset).
 // Fields: price 0=Free 1=$ (<40 SAR pp) 2=$$ (40–100) 3=$$$ (100–250) 4=$$$$ (250+)
 // gem=true → hidden gem / niche; chain=true → many branches (coords are a central reference only)
 // Verify hours, prices and amenities before a public launch — see README.

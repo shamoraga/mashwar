@@ -330,7 +330,7 @@
     if (!picks.length) return;
     $('#picks').innerHTML = picks.map(p => `
       <button class="pickcard" data-id="${esc(p.id)}">
-        <div class="pick-cover${coverCls(p)}" style="background:${coverOf(p)}">${logoImg(p)}<span class="em">${p.emoji}</span>${p.gem ? `<span class="badge gem">${t('gem')}</span>` : ''}</div>
+        <div class="pick-cover" style="background:${coverOf(p)}">${p.emoji}${p.gem ? `<span class="badge gem">${t('gem')}</span>` : ''}</div>
         <div class="pick-body"><div class="pick-name">${esc(dispName(p))}</div>
         <div class="pick-meta">${esc(pickAr(p, 'cat'))} · ${fmtKm(p.d)}</div>
         <div class="pick-best">${esc((pickAr(p, 'best') || [])[0] || '')}</div></div>
@@ -348,7 +348,7 @@
     const st = hoursStatus(p);
     const badge = p.src === 'pick' ? `<span class="badge pick">${t('pick')}</span>` : '';
     return `<li class="card" data-id="${esc(p.id)}" style="animation-delay:${Math.min(i % PAGE, 10) * 25}ms" tabindex="0" role="button" aria-label="${esc(dispName(p))}">
-      <div class="cover${coverCls(p)}" style="background:${coverOf(p)}">${logoImg(p)}<span class="em">${p.emoji}</span></div>
+      <div class="cover" style="background:${coverOf(p)}">${p.emoji}</div>
       <div class="card-main">
         <div class="card-top">
           <div style="min-width:0"><h3>${esc(dispName(p))}</h3>${altName(p) ? `<div class="alt">${esc(altName(p))}</div>` : ''}</div>
@@ -385,17 +385,6 @@
   }
   function render() { applyLang(); renderVibes(); renderChips(); renderPicks(); renderList(); }
   function refresh() { renderChips(); renderPicks(); renderList(); }
-
-  // ---------- Logos (self-hosted copies of each place's own site icon; see tools/fetch-logos.sh, build-logos.ps1, assign-logos.sql) ----------
-  let LOGOS = {};
-  function logoOf(p) {
-    if (p._logo !== undefined && p._logoV === LOGOS) return p._logo;
-    const srcs = [p, p.osm, ...(p.branches || [])].filter(Boolean);
-    const hit = srcs.map(x => LOGOS[x.id]).find(Boolean);
-    p._logoV = LOGOS; return (p._logo = hit ? 'logos/' + hit : '');
-  }
-  const logoImg = p => { const s = logoOf(p); return s ? `<img class="lg" src="${s}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has-logo');this.remove()">` : ''; };
-  const coverCls = p => logoOf(p) ? ' has-logo' : '';
 
   // ---------- Detail sheet ----------
   let current = null, currentSurprise = false;
@@ -434,10 +423,10 @@
       p.ig ? `<a class="mini-btn" href="${esc(/^https?:/.test(p.ig) ? p.ig : 'https://instagram.com/' + p.ig.replace(/^@/, ''))}" target="_blank" rel="noopener">📸 ${t('instagram')}</a>` : ''
     ].join('');
     $('#sheetBody').innerHTML = `
-      <div class="d-hero${coverCls(p)}" style="background:${coverOf(p)}">
+      <div class="d-hero" style="background:${coverOf(p)}">
         <div class="d-badges">${badges}</div>
         <button class="d-close" data-close aria-label="${t('close')}">✕</button>
-        ${logoImg(p)}<span class="em">${p.emoji}</span>
+        ${p.emoji}
       </div>
       ${fromSurprise ? `<div class="cuisine-pill" style="margin:0 0 10px">${t('surprisePick')}</div>` : ''}
       <h2 class="d-title" id="sheetTitle">${esc(dispName(p))}</h2>
@@ -628,7 +617,6 @@
     S.loaded = true;
     refresh();
   }).catch(() => { S.loaded = true; S.loadFailed = true; renderList(); });
-  fetch('logos/index.json').then(r => r.ok ? r.json() : {}).then(m => { LOGOS = m; refresh(); }).catch(() => { });
 
   if (navigator.permissions?.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(r => {

@@ -1,0 +1,26 @@
+/* Shared styles for privacy.html and support.html */
+.doc-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(var(--safe-t, 0px) + 12px) 20px 12px;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.doc-top a.back{display:inline-flex;align-items:center;gap:8px;font-weight:750;color:var(--ink);text-decoration:none}
+.doc-top a.back .logo{width:34px;height:34px;font-size:18px}
+.doc{max-width:720px;margin:0 auto;padding:24px 20px 60px;line-height:1.65;font-size:15.5px}
+.doc h1{font-size:30px;line-height:1.15;letter-spacing:-.03em;margin:8px 0 6px}
+.doc .updated{color:var(--muted);font-size:13.5px;margin:0 0 20px}
+.doc h2{font-size:18px;margin:28px 0 8px}
+.doc p,.doc li{color:var(--ink)}
+.doc ul{padding-inline-start:20px}
+.doc li{margin:6px 0}
+.doc a{color:var(--palm)}
+.doc .summary{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px;margin:0 0 8px}
+.doc .summary li{margin:4px 0}
+.doc table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);font-size:14px}
+.doc th,.doc td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.doc tr:last-child td{border-bottom:0}
+.doc details{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:4px 16px;margin:10px 0}
+.doc summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.doc summary::-webkit-details-marker{display:none}
+.doc summary::after{content:"+";float:inline-end;color:var(--muted);font-weight:400}
+.doc details[open] summary::after{content:"–"}
+.doc details p{margin:0 0 14px}
+.doc .cta{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:14px;background:var(--accent);color:#fff;font-weight:750;text-decoration:none;margin:6px 0}
+html[lang=ar] [data-l=en], html:not([lang=ar]) [data-l=ar]{display:none}
+html[dir=rtl] .doc h1{letter-spacing:0}

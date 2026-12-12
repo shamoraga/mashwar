@@ -389,13 +389,15 @@
   // ---------- Detail sheet ----------
   let current = null, currentSurprise = false;
   const osmUrl = id => `https://www.openstreetmap.org/${{ n: 'node', w: 'way', r: 'relation' }[id[0]]}/${id.slice(1)}`;
-  // Exact pin at this branch's coordinates, so Google can't open a different branch with the same name.
-  // Only a chain we have no branch location for falls back to a name search.
+  // Google listing for the place (photos, reviews), searched with the map centred on this branch,
+  // so the right branch is at the centre and usually top of the list.
+  // A chain we have no branch location for searches the whole city.
   const nameSearch = p => p.chain && p.src === 'pick' && !p.near;
   const googleUrl = p => {
-    if (nameSearch(p)) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.en || p.name} Riyadh`)}`;
+    const name = p.en || p.name;
+    if (nameSearch(p)) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} Riyadh`)}`;
     const c = coords(p);
-    return `https://www.google.com/maps/search/?api=1&query=${(+c.lat).toFixed(6)}%2C${(+c.lng).toFixed(6)}`;
+    return `https://www.google.com/maps/search/${encodeURIComponent(name).replace(/%20/g, '+')}/@${(+c.lat).toFixed(6)},${(+c.lng).toFixed(6)},18z`;
   };
   const dirUrl = p => { const c = coords(p); return `https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}`; };
 
